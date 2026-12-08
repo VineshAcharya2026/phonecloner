@@ -15,7 +15,9 @@
     "test": "npm run test -w backend",
     "migrate": "npm run migrate -w backend",
     "seed": "npm run seed -w backend",
-    "secrets:prod": "node scripts/gen-prod-secrets.mjs"
+    "secrets:prod": "node scripts/gen-prod-secrets.mjs",
+    "cf:build": "npm run build:cf -w phonecloner-frontend",
+    "cf:deploy": "npm run deploy:cf -w phonecloner-frontend"
   },
   "engines": {
     "node": ">=20"

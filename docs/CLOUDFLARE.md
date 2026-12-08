@@ -67,18 +67,41 @@ In Android Studio select product flavor **prod** (API URL = `https://api.phone.y
 
 ---
 
-## Option B — Cloudflare Pages (frontend) + Node API host
+## Option B — Cloudflare Workers Builds (frontend via OpenNext)
 
-1. Deploy **backend** to a Node host (Railway, Render, Fly.io, VPS).
-2. Set API public URL `https://api.phone.yourdomain.com` (Cloudflare DNS A/CNAME to that host).
-3. In Cloudflare Pages:
-   - Root directory: `frontend`
-   - Build command: `npm ci && npm run build`
-   - Output / start: use Pages with Next.js SSR support **or** run `next start` on a Node host and put Pages only if you convert to a compatible adapter.
-4. Pages env vars from `deploy/cloudflare/frontend.env.production.example`.
-5. Ensure API CORS includes `https://phone.yourdomain.com`.
+The Next.js app deploys as Worker **`phone-cloner-web`** using `@opennextjs/cloudflare`.
 
-> Full Next 15 App Router on Pages often needs OpenNext Cloudflare. If that is unavailable on your account, keep the frontend on the Tunnel/Node host and only use Cloudflare for DNS/SSL/proxy.
+### Dashboard build settings (monorepo root)
+
+| Setting | Value |
+|--------|--------|
+| Root directory | `/` (repo root) |
+| Install command | `npm ci` |
+| Build command | `npm run cf:build` |
+| Deploy command | `npm run cf:deploy` |
+
+Do **not** use bare `npx wrangler deploy` or `npm run build` at the monorepo root for this Worker. Root `npm run build` compiles the API too and Wrangler will refuse the workspace root.
+
+Live Worker (after deploy): `https://phone-cloner-web.<your-subdomain>.workers.dev`
+
+### Env vars (Workers → Settings)
+
+```env
+NEXT_PUBLIC_API_URL=https://api.phone.yourdomain.com/api/v1
+NEXT_PUBLIC_WS_URL=wss://api.phone.yourdomain.com/ws
+```
+
+### Local deploy
+
+```bash
+npm run cf:deploy
+# or
+npm run deploy -w phonecloner-frontend
+```
+
+### API host
+
+The Express API does **not** run on Workers. Host it on a VPS/Railway/Render and put it behind Cloudflare Tunnel/DNS (Option A), then point the env vars above at that API.
 
 ---
 
