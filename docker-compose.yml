@@ -1,0 +1,40 @@
+services:
+  db:
+    image: mysql:8.4
+    container_name: phonecloner-db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: phonecloner
+      MYSQL_DATABASE: phonecloner
+      MYSQL_USER: phonecloner
+      MYSQL_PASSWORD: phonecloner
+    ports:
+      - "3306:3306"
+    volumes:
+      - phonecloner_mysql:/var/lib/mysql
+    command: ["--default-authentication-plugin=caching_sha2_password", "--character-set-server=utf8mb4"]
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uphonecloner", "-pphonecloner"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: phonecloner-api
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      MYSQL_URL: mysql://phonecloner:phonecloner@db:3306/phonecloner
+      PORT: 4000
+    ports:
+      - "4000:4000"
+
+volumes:
+  phonecloner_mysql:

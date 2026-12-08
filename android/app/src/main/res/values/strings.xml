@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Phone Cloner</string>
+    <string name="consent">This app migrates data only after you enter a pairing code from your Phone Cloner account. Permissions are requested one-by-one. No hidden access.</string>
+    <string name="pairing_hint">Source pairing code</string>
+    <string name="pair_action">Pair as source phone</string>
+    <string name="export_contacts">Export contacts (VCF)</string>
+    <string name="clear_local">Clear local pairing</string>
+</resources>

@@ -1,0 +1,12 @@
+# Optional: Cloudflare Pages project metadata
+# Primary recommended path for this app is Cloudflare Tunnel (see docs/CLOUDFLARE.md).
+# Use Pages only for the Next.js frontend if you host the API elsewhere.
+
+name = "phone-cloner-web"
+compatibility_date = "2024-12-01"
+pages_build_output_dir = ".next"
+
+# In Cloudflare Pages dashboard:
+# - Build command: cd frontend && npm ci && npm run build
+# - Build output: see OpenNext / Node hosting notes in docs/CLOUDFLARE.md
+# - Root directory: frontend (or monorepo root with adjusted command)
